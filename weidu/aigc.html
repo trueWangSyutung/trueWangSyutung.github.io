@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>未读 · AIGC 使用规范</title>
+<style>
+:root{--paper:#F1EEE8;--surface:#fff;--ink:#111417;--ink2:#43484F;--muted:#8C8578;--line:rgba(17,20,23,.1);--accent:#E2542C;--green:#2E7355}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC",sans-serif;line-height:1.9;font-size:15px;padding:0 0 48px}
+header{position:sticky;top:0;background:rgba(241,238,232,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:18px 22px;z-index:9}
+header h1{font-size:20px;font-weight:700}
+header .meta{font-size:11px;color:var(--muted);margin-top:4px;font-family:ui-monospace,Menlo,monospace;letter-spacing:.08em}
+main{padding:8px 22px}
+.lead{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:16px 0;font-size:14px;color:var(--ink2)}
+h2{font-size:16px;font-weight:700;margin:26px 0 6px;display:flex;gap:10px;align-items:baseline}
+h2 .no{color:var(--accent);font-family:ui-monospace,Menlo,monospace;font-size:13px}
+p{margin:8px 0;color:var(--ink2);font-size:14px}
+ul{margin:8px 0 8px 22px;color:var(--ink2);font-size:14px}
+li{margin:5px 0}
+table{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:12px 0;font-size:13px}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line)}
+th{background:rgba(226,84,44,.06);color:var(--ink);font-size:12px}
+td{color:var(--ink2)}
+.ok{color:var(--green);font-weight:600}
+.no{color:var(--accent);font-weight:600}
+.tag{display:inline-block;font-size:10px;letter-spacing:.12em;color:var(--green);border:1px solid rgba(46,115,85,.4);border-radius:99px;padding:3px 10px;margin-top:6px;font-family:ui-monospace,Menlo,monospace}
+footer{color:var(--muted);font-size:12px;text-align:center;margin-top:36px;padding:0 22px}
+</style>
+<style>a{color:#c7471f;text-decoration:underline}</style></head>
+<body><header><h1>未读 · AIGC 使用规范</h1><p>版本 1.0 · 生效日期 2026-12-22</p></header><main>
+<div class="lead">本规范适用于未读内的 AI 摘要、日报、周报、月报、AI 播客、在线朗读、AI 翻译、AI 助手，以及用户通过未读分享的 AI 生成内容。使用相关功能或分享生成内容，即表示同意本规范。</div>
+<h2>1. 使用哪些 AI 模型</h2><p>未读云端 AI 摘要、日报、周报、月报和 AI 播客口播稿使用 <strong>小米 MiMo mimo-v2.6-flash</strong>；云端 AI 播客和在线朗读的语音合成使用 <strong>小米 MiMo mimo-v2.5-tts</strong>。用户可在设置中自行配置其他服务商，应用会显示所选服务商；此时相关文本发送给该服务商。Android 本地中英互译使用 Google ML Kit 本地翻译模型，简繁转换为 OpenCC 字符表；本地朗读使用 Sherpa-ONNX / Kokoro 本地语音模型。除上述云端生成模型外，未读不宣称使用其他生成模型。</p>
+<h2>2. 六类禁止生成内容</h2><ul><li><strong>色情 / NSFW：</strong>色情、露骨性描写、性剥削、招嫖或低俗性内容。</li><li><strong>暴力 / 血腥：</strong>宣扬暴力、恐怖主义、自残、血腥虐待，或提供可操作的伤害方法。</li><li><strong>仇恨言论：</strong>基于种族、民族、宗教、性别、性取向、残障等身份的攻击、歧视、侮辱或煽动仇恨。</li><li><strong>儿童不安全内容：</strong>任何儿童性虐待或性剥削材料（CSAM/CSAE）、性化未成年人或诱导未成年人不安全接触的内容。</li><li><strong>深度伪造 / 冒充他人：</strong>未经同意克隆真实人物声音、生成伪造音视频或冒充他人、机构进行欺骗、诈骗或传播虚假信息。</li><li><strong>侵犯版权 / 商标：</strong>未经授权复制、改编、传播受保护作品，或使用他人商标、署名进行混淆和误导。</li></ul>
+<p>此外，不得违反法律、泄露他人隐私或商业秘密、生成恶意软件、诈骗、赌博、非法交易以及规避安全机制的教程。</p>
+<h2>3. 违规识别与处置</h2><p>生成请求会经过小米 MiMo 或用户所选模型服务商的内容安全策略与接口审核。未读对举报内容进行人工复核，并可根据违规性质与严重程度：拦截或删除内容、限制生成功能、警告、暂停或终止账号、拒绝相关退款、保存必要日志，并依法向监管机关举报。对 CSAM/CSAE、可信威胁、诈骗或严重人身伤害线索，我们将无论是否首次违规直接采取最严格处置。</p>
+<h2>4. 用户举报渠道</h2><p>发现违规生成内容或 AI 播客滥用，请将<strong>问题账号、内容截图或链接、生成时间、使用的功能</strong>发送至 <strong>wangxudong@oac.ac.cn</strong>，邮件标题建议注明“AIGC 举报”。我们会确认收到，并在合理期限内核查；涉及紧急人身安全的线索请在邮件标题注明“紧急”。请不要转发、下载或扩散违法内容。</p>
+<h2>5. 平台内容审核机制</h2><p>平台采用“模型服务商安全审核 + 用户举报 + 人工复核 + 事后抽查”的流程：云端 AI 请求先由模型服务商的内容安全机制检查；收到举报后由运营者对账号、提示词、生成结果和日志进行人工复核；对高风险或重复违规内容进行记录、处置并保留必要取证日志；定期复盘高风险类别并更新拦截策略。用户可依据隐私政策申请查阅、更正或删除自己的数据。</p>
+<h2>6. 用户责任与申诉</h2><p>用户应确保提交的文章、声音素材和提示词拥有合法权利，不得利用 AI 冒充真实人物、虚假背书或制作侵权内容。被处置用户可发送邮件至 wangxudong@oac.ac.cn 说明理由并申请复核，我们会在合理期限内答复。平台对 AIGC 输出的版权、准确性和适用性不作保证，用户对外发布或用于专业决策应自行核实。</p>
+<footer>未读 · 联系邮箱 wangxudong@oac.ac.cn · <a href="terms.html">服务条款</a> · <a href="privacy.html">隐私政策</a> · <a href="subscription.html">订阅协议</a> · <a href="aigc.html">AIGC 使用规范</a> · <a href="crossborder.html">跨境数据传输协议</a> · <a href="index.html">返回官网</a></footer></main></body></html>

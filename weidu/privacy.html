@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>未读 · 隐私政策</title>
+<style>
+:root{--paper:#F1EEE8;--surface:#fff;--ink:#111417;--ink2:#43484F;--muted:#8C8578;--line:rgba(17,20,23,.1);--accent:#E2542C;--green:#2E7355}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC",sans-serif;line-height:1.9;font-size:15px;padding:0 0 48px}
+header{position:sticky;top:0;background:rgba(241,238,232,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:18px 22px;z-index:9}
+header h1{font-size:20px;font-weight:700}
+header .meta{font-size:11px;color:var(--muted);margin-top:4px;font-family:ui-monospace,Menlo,monospace;letter-spacing:.08em}
+main{padding:8px 22px}
+.lead{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:16px 0;font-size:14px;color:var(--ink2)}
+h2{font-size:16px;font-weight:700;margin:26px 0 6px;display:flex;gap:10px;align-items:baseline}
+h2 .no{color:var(--accent);font-family:ui-monospace,Menlo,monospace;font-size:13px}
+p{margin:8px 0;color:var(--ink2);font-size:14px}
+ul{margin:8px 0 8px 22px;color:var(--ink2);font-size:14px}
+li{margin:5px 0}
+table{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:12px 0;font-size:13px}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line)}
+th{background:rgba(226,84,44,.06);color:var(--ink);font-size:12px}
+td{color:var(--ink2)}
+.ok{color:var(--green);font-weight:600}
+.no{color:var(--accent);font-weight:600}
+.tag{display:inline-block;font-size:10px;letter-spacing:.12em;color:var(--green);border:1px solid rgba(46,115,85,.4);border-radius:99px;padding:3px 10px;margin-top:6px;font-family:ui-monospace,Menlo,monospace}
+footer{color:var(--muted);font-size:12px;text-align:center;margin-top:36px;padding:0 22px}
+</style>
+</head>
+<body><header><h1>未读 · 隐私政策</h1><p>版本 2.0 · 更新日期 2026-12-13</p></header><main><h2>1. 处理者与联系</h2><p>未读服务联系邮箱为 wangxudong@oac.ac.cn。本文说明账号、阅读同步、AI、推送和可选埋点的数据处理。</p><h2>2. 本地与账号数据</h2><p>阅读正文缓存、本地检索与推荐数据保存在设备。登录向 Supabase 发送邮箱及验证码，会话用于验证身份。Android 会话通过 Android Keystore 加密保存；请求同时产生必要的 IP 与访问日志。</p><h2>3. 云端同步与日报</h2><p>在单独同意跨境传输后，开启同步上传订阅地址、名称、分组、启用状态、收藏文章元数据、划线及选区评论。云端日报使用这些订阅生成并保存日报。Supabase 项目运行在日本东京 ap-northeast-1。</p><h2>4. 云端 AI</h2><p>选择未读云端时，相关问题、引用文章、上下文及工具结果经 Supabase 函数转发给小米 MiMo。账号、模型名、Token 用量、积分预留与结算记录用于提供服务及核对账单。自定义服务商密钥保存在本机，调用内容发送给所选服务商。</p><h2>5. 极光推送 SDK</h2><p>Android 使用极光推送 SDK 6.3.1，由深圳市和讯华谷信息技术有限公司提供。用户开启推送后，通过 SDK 采集及处理推送注册标识、设备型号、操作系统、网络与 IP、通知开关和消息送达日志等必要数据，用于注册设备、发送和统计日报通知。注册标识与账号关联保存在 Supabase。具体处理范围以实际 SDK 配置和极光隐私政策为准。</p><h2>6. 可选埋点与诊断</h2><p>埋点沿用用户开关，默认关闭。开启后，事件名称、时间、平台与经过脱敏的属性先写本地队列，登录后补传 Supabase。评分反馈仍经现有反馈服务发送；附带对话片段需另行开启。</p><h2>7. 保存、关闭与删除</h2><p>账号业务数据保存至用户删除或注销。可关闭同步、日报和埋点，后续上传随开关停止。已上传数据可联系邮箱申请删除或导出；备份按服务商保留周期清理。退出或卸载不等同于注销账号。</p><h2>8. 第三方与跨境</h2><p>Supabase 隐私政策 https://supabase.com/privacy；极光政策 https://www.jiguang.cn/license/privacy；MiMo 服务说明 https://mimo.mi.com 。请一并阅读跨境数据传输协议。涉及新增目的或接收方时重新提示并获取必要授权。</p><h2>头像上传</h2><p>用户主动从相册选择的头像会上传至位于日本东京的 Supabase 私有 Storage，用于账号资料显示。应用使用系统图片选择器访问所选图片，头像通过登录权限与临时签名地址读取。</p>
+<h2>9. 支付与订阅信息</h2><p>当用户主动购买 Pro 会员或 AI 积分包、打开订阅管理时，我们会将账号标识和邮箱通过服务端提供给 Waffo 用于创建托管结算、绑定订单及管理订阅。银行卡等付款资料由 Waffo 托管结算页处理，未读不收集或保存。订单状态、会员期限、积分发放与扣减记录保存在 Supabase，用于交付权益、客服核对和履行财务法定义务。</p>
+<h2>10. AI 模型与生成数据</h2><p>云端 AI 摘要、日报、周报、月报与 AI 播客口播稿使用小米 MiMo mimo-v2.6-flash；云端 AI 播客与在线朗读语音合成使用小米 MiMo mimo-v2.5-tts。相关提示词、所选文章正文和上下文会经 Supabase 函数转发至小米 MiMo 接口；用户自定义服务商的密钥保存在本机，文本发送给用户所选服务商。Android 本地中英翻译使用 Google ML Kit 本地模型，简繁转换使用 OpenCC 字符表；本地语音使用设备上的 Sherpa-ONNX / Kokoro 模型。完整规则见《AIGC 使用规范》。</p>
+<h2>11. 查阅、更正、删除与注销</h2><p>用户可在应用内查看或修改头像、昵称及订阅数据，并可在账号与云服务设置中关闭同步、日报或推送。可发送邮件至 wangxudong@oac.ac.cn 申请查阅、导出、更正、删除账号数据或注销账号；我们将在核验身份后于合理期限内处理，法律要求必须保留的交易或安全记录除外。退出登录或卸载应用不等同于注销账号。</p>
+<h2>12. 第三方共享清单</h2><p>Supabase（账号、数据库、存储、边缘函数，项目区域日本东京）；小米 MiMo（云端文本生成与语音合成）；极光推送（仅 Android 通知，见上方 SDK 说明）；Waffo（支付结算及订阅管理）。各方仅在实现相应功能所必需的范围内处理数据，并按其隐私政策承担处理者责任。详见本页第三方与跨境章节及《跨境数据传输协议》。</p>
+<footer>未读 · 联系邮箱 wangxudong@oac.ac.cn · <a href="terms.html">服务条款</a> · <a href="privacy.html">隐私政策</a> · <a href="subscription.html">订阅协议</a> · <a href="aigc.html">AIGC 使用规范</a> · <a href="crossborder.html">跨境数据传输协议</a> · <a href="index.html">返回官网</a></footer></main></body></html>
