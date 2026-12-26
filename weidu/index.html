@@ -4,145 +4,711 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="waffo-verify" content="5a7a8465d28992e2ec28ef619b0806de">
-<title>未读 · 把注意力留给值得读的内容</title>
-<meta name="description" content="未读是一款安静、克制的 RSS 阅读器：精选订阅、AI 日报与播客、离线阅读、云端同步和液态玻璃界面。">
+<title>未读 Weidu · 把注意力留给值得读的内容</title>
+<meta name="description" content="未读是一款由 AI 辅助的 RSS 阅读器：每日晨报、AI 摘要与翻译、文章播客、自配置兼容 OpenAI 接口的大模型，以及完全模式 / 隐私模式。支持 iOS、macOS 与 Android。">
+<meta name="theme-color" content="#f2ede3">
+<link rel="icon" href="assets/icon.png">
 <style>
-:root{--paper:#f1eee8;--paper2:#e7e2d9;--surface:#fff;--ink:#161310;--ink2:#504a43;--ink3:#8c837b;--accent:#e2542c;--accent2:#ff6b3d;--dark:#17130f;--line:rgba(22,19,16,.1);--radius:22px}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.6}
-a{color:inherit;text-decoration:none}button{font:inherit}.wrap{width:min(1120px,calc(100% - 40px));margin:0 auto}
-nav.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--paper) 78%,transparent);backdrop-filter:blur(24px) saturate(1.3);border-bottom:1px solid color-mix(in srgb,var(--line) 60%,transparent)}
-.nav-in{display:flex;align-items:center;justify-content:space-between;height:68px}.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.02em}.mark{width:34px;height:34px;border-radius:11px;background:linear-gradient(140deg,var(--accent2),var(--accent));color:#fff;display:grid;place-items:center;font-size:18px;box-shadow:0 8px 24px rgba(226,84,44,.25)}
-.links{display:flex;gap:22px;color:var(--ink2);font-size:14px}.links a:hover{color:var(--accent)}
-.hero{padding:74px 0 48px;display:grid;grid-template-columns:1.02fr .98fr;gap:48px;align-items:center;min-height:640px}
-.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.16em;color:var(--accent);font-weight:700;text-transform:uppercase}.eyebrow:before{content:"";width:22px;height:2px;background:var(--accent);border-radius:2px}
-h1{font-size:clamp(40px,5.3vw,68px);line-height:1.13;letter-spacing:-.045em;margin:18px 0 20px}.lead{font-size:17px;color:var(--ink2);max-width:560px}
-.actions{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 18px}.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 20px;border-radius:999px;font-weight:700;border:1px solid var(--line)}.btn.primary{background:var(--accent);color:#fff;border-color:var(--accent);box-shadow:0 12px 26px rgba(226,84,44,.22)}.btn.primary:hover{background:var(--accent2)}.btn.ghost{background:rgba(255,255,255,.42)}
-.meta{font-size:13px;color:var(--ink3)}.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.chip{padding:5px 11px;border:1px solid var(--line);border-radius:999px;font-size:12px;color:var(--ink2);background:rgba(255,255,255,.36)}
-.phone-wrap{position:relative;display:flex;justify-content:center;padding:24px 0}.blob{position:absolute;inset:8% 12% auto;height:80%;background:radial-gradient(closest-side,rgba(255,107,61,.25),transparent);filter:blur(6px)}
-.phone{position:relative;width:min(330px,80vw);border-radius:46px;background:#24201c;padding:10px;box-shadow:0 36px 80px rgba(40,28,18,.22),0 3px 0 #fff inset;transform:rotate(2deg)}
-.screen{background:var(--paper);border-radius:37px;overflow:hidden;min-height:610px;position:relative;padding:24px 18px 92px}.status{display:flex;justify-content:space-between;font-size:11px;font-weight:700;margin-bottom:20px}.screen h3{margin:0;font-size:28px;letter-spacing:-.04em}.screen .date{font-size:12px;color:var(--ink3);margin-top:2px}
-.tabs{display:flex;gap:6px;margin:14px 0;padding:5px;background:var(--surface);border-radius:999px;font-size:12px;font-weight:700}.tabs span{flex:1;text-align:center;padding:8px 4px;border-radius:999px;color:var(--ink3)}.tabs span.on{background:var(--paper2);color:var(--ink)}
-.card{display:block;background:var(--surface);border:1px solid rgba(22,19,16,.05);border-radius:17px;padding:14px;margin-bottom:10px;box-shadow:0 1px 0 rgba(22,19,16,.03)}.mini{font-size:11px;color:var(--ink3)}.card b{display:block;font-size:16px;line-height:1.4;margin:4px 0}.card p{margin:0;font-size:12px;color:var(--ink2);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.navbar{position:absolute;left:16px;right:16px;bottom:18px;display:flex;justify-content:space-around;align-items:center;background:rgba(255,255,255,.72);backdrop-filter:blur(20px) saturate(1.4);border:1px solid rgba(255,255,255,.8);border-radius:999px;padding:9px 6px;font-size:10px;color:var(--ink2);box-shadow:0 14px 30px rgba(40,28,18,.15)}.navbar span{display:flex;flex-direction:column;align-items:center;gap:3px;width:52px}.navbar .on{color:var(--accent)}.dot{display:block;width:16px;height:16px;border:1.7px solid currentColor;border-radius:5px}
-section{padding:64px 0}.kicker{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:800}section h2{font-size:clamp(30px,4vw,46px);letter-spacing:-.04em;margin:8px 0 12px}.sub{color:var(--ink2);max-width:650px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:30px}.feature{background:rgba(255,255,255,.58);border:1px solid var(--line);border-radius:22px;padding:24px;min-height:188px}.feature .ico{width:38px;height:38px;border-radius:12px;background:var(--paper2);display:grid;place-items:center;color:var(--accent);font-size:18px;margin-bottom:16px}.feature h3{margin:0 0 6px;font-size:18px}.feature p{margin:0;font-size:14px;color:var(--ink2)}
-.dark{background:var(--dark);color:#f7efe4;border-radius:38px;padding:46px;display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center}.dark .kicker{color:#ff9d74}.dark .sub{color:#c8bdb0}.release{border:1px solid rgba(255,255,255,.14);border-radius:22px;padding:22px;background:rgba(255,255,255,.04)}.release .ver{font-size:13px;color:#ffb18f;font-weight:700;letter-spacing:.05em}.release h3{font-size:24px;margin:7px 0 5px}.release p{color:#c8bdb0;font-size:14px;margin:0 0 12px}.release ul{margin:0;padding-left:18px;color:#d7cab9;font-size:13px}.release li{margin:4px 0}
-.download{display:flex;align-items:center;justify-content:space-between;gap:24px;border-top:1px solid var(--line);padding:34px 0 56px;margin-top:18px}.download h2{margin:0 0 4px;font-size:30px}.download p{margin:6px 0 0;color:var(--ink3)}.foot{font-size:12px;color:var(--ink3);border-top:1px solid var(--line);padding:24px 0 40px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-@media(max-width:820px){.hero{grid-template-columns:1fr;padding-top:38px;gap:8px}.phone-wrap{padding-top:0}.links{display:none}.grid{grid-template-columns:1fr 1fr}.dark{grid-template-columns:1fr;border-radius:28px;padding:28px}.download{align-items:flex-start;flex-direction:column}section{padding:44px 0}}
-@media(max-width:500px){.grid{grid-template-columns:1fr}.screen{min-height:575px}.phone{width:290px}.lead{font-size:15px}}
+:root{
+  --paper:#f2ede3;--paper2:#e8e1d4;--surface:#fffdf8;--white:#fff;
+  --ink:#1b130e;--ink2:#51483d;--ink3:#7b7062;--muted:#9a8d7d;
+  --accent:#e2542c;--accent2:#ff6b3d;--accent-soft:#fbe2d7;--gold:#c9a874;
+  --dark:#21140c;--dark2:#332016;--dark3:#4a2919;
+  --line:rgba(47,32,20,.12);--line-soft:rgba(47,32,20,.07);
+  --radius:24px;--shadow:0 18px 44px rgba(70,45,26,.10);
+  --serif:"Songti SC","STSong","Noto Serif CJK SC","Source Han Serif SC",Georgia,serif;
+  --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Segoe UI",sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:86px}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+img{max-width:100%;display:block}
+.wrap{width:min(1160px,calc(100% - 44px));margin:0 auto}
+.mono{font-family:var(--mono);letter-spacing:.06em}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:12px;font-weight:800;letter-spacing:.16em;color:var(--accent);text-transform:uppercase}
+.eyebrow:before{content:"";width:24px;height:2px;background:var(--accent);border-radius:2px}
+h1,h2,h3{font-family:var(--serif);font-weight:900;letter-spacing:-.035em;line-height:1.12}
+p{margin:0}
+section{padding:76px 0;position:relative}
+.section-head{max-width:760px;margin-bottom:32px}
+.section-head h2{font-size:clamp(32px,4.2vw,50px);margin:10px 0 12px}
+.section-head p{color:var(--ink2);font-size:16px}
+.kicker{font-size:12px;font-weight:800;letter-spacing:.15em;color:var(--accent);text-transform:uppercase}
 
-.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:30px}.plan{background:rgba(255,255,255,.58);border:1px solid var(--line);border-radius:22px;padding:24px;display:flex;flex-direction:column;gap:10px}.plan.featured{background:var(--dark);color:#f7efe4;border-color:var(--dark)}.plan .plan-name{font-size:14px;font-weight:800;letter-spacing:.02em}.plan .price{font-size:38px;font-weight:900;letter-spacing:-.05em;line-height:1.2}.plan .price small{font-size:13px;font-weight:600;opacity:.65}.plan ul{margin:0;padding-left:18px;color:var(--ink2);font-size:14px}.plan.featured ul{color:#d7cab9}.pack-card{background:rgba(255,255,255,.58);border:1px solid var(--line);border-radius:22px;padding:20px 24px;margin-top:14px}.pack-card .packs{display:flex;flex-wrap:wrap;gap:18px;margin-top:8px}.pack{flex:1 1 150px}.pack b{font-size:20px}.pack span{display:block;color:var(--ink2);font-size:13px}.note{font-size:13px;color:var(--ink3);margin-top:14px}.foot-links{display:flex;gap:14px;flex-wrap:wrap;align-items:center}.foot-links a:hover,.foot a:hover{color:var(--accent)}
-@media(max-width:820px){.pricing-grid{grid-template-columns:1fr}.pack-card{padding:18px}}
+/* Header */
+header.site{position:sticky;top:0;z-index:50;background:rgba(242,237,227,.82);backdrop-filter:blur(22px) saturate(1.35);border-bottom:1px solid var(--line-soft)}
+.nav{height:70px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:800;font-size:18px;letter-spacing:.03em}
+.brand img{width:36px;height:36px;border-radius:11px;box-shadow:0 8px 20px rgba(226,84,44,.24)}
+.brand small{font-family:var(--mono);font-size:9px;font-weight:700;letter-spacing:.24em;color:var(--ink3);display:block;margin-top:1px}
+.nav-links{display:flex;align-items:center;gap:24px;font-size:14px;color:var(--ink2)}
+.nav-links a:hover{color:var(--accent)}
+.nav-cta{display:inline-flex;align-items:center;gap:7px;padding:9px 16px;border:1px solid var(--line);border-radius:999px;font-size:13px;font-weight:800;background:rgba(255,255,255,.45)}
+.nav-cta:hover{border-color:var(--accent);color:var(--accent)}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 21px;border-radius:999px;font-weight:800;font-size:14px;border:1px solid var(--line);background:rgba(255,255,255,.58);color:var(--ink);cursor:pointer;transition:transform .16s ease,background .16s ease,border-color .16s ease}
+.btn:hover{transform:translateY(-1px);border-color:rgba(226,84,44,.55)}
+.btn.primary{background:linear-gradient(135deg,var(--accent2),var(--accent));color:#fff;border-color:var(--accent);box-shadow:0 12px 26px rgba(226,84,44,.24)}
+.btn.primary:hover{filter:brightness(1.04)}
+.btn.dark{background:var(--dark);color:#fff4e9;border-color:var(--dark)}
+.btn.small{padding:9px 15px;font-size:12.5px}
+.btn svg{width:16px;height:16px;flex:0 0 auto}
+
+/* Hero */
+.hero{padding:64px 0 44px;display:grid;grid-template-columns:1.04fr .96fr;gap:52px;align-items:center;min-height:660px}
+.hero h1{font-size:clamp(38px,5.2vw,66px);line-height:1.12;margin:18px 0 20px;letter-spacing:-.05em}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.nowrap{white-space:nowrap}
+.lead{font-size:17px;color:var(--ink2);max-width:590px}
+.lead strong{color:var(--ink)}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 16px}
+.version-line{font-size:13px;color:var(--ink3);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.badge-dot{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(226,84,44,.14);display:inline-block}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:17px}
+.chip{padding:6px 11px;border:1px solid var(--line);border-radius:999px;font-size:12px;color:var(--ink2);background:rgba(255,255,255,.38)}
+.phone-stage{position:relative;display:flex;justify-content:center;padding:26px 0}
+.blob{position:absolute;inset:7% 8% auto;height:82%;background:radial-gradient(closest-side,rgba(255,107,61,.25),transparent);filter:blur(10px);pointer-events:none}
+.phone{position:relative;width:min(338px,86vw);border-radius:46px;background:#211a15;padding:10px;box-shadow:0 38px 80px rgba(45,28,17,.26),0 2px 0 rgba(255,255,255,.25) inset;transform:rotate(2deg)}
+.screen{background:linear-gradient(160deg,#f7f1e7,#efe6d7);border-radius:37px;overflow:hidden;min-height:618px;position:relative;padding:22px 17px 92px}
+.status{display:flex;justify-content:space-between;font-size:11px;font-weight:800;color:var(--ink2);margin-bottom:18px}
+.screen h3{font-size:29px;margin:0;letter-spacing:-.04em}
+.screen .date{font-size:12px;color:var(--ink3);margin-top:2px}
+.tabs{display:flex;gap:5px;margin:14px 0;padding:4px;background:#fffdf8;border-radius:999px;font-size:11.5px;font-weight:800;color:var(--ink3)}
+.tabs span{flex:1;text-align:center;padding:7px 4px;border-radius:999px}
+.tabs span.on{background:var(--dark);color:#fff4e9}
+.article{display:block;background:#fffdf8;border:1px solid var(--line-soft);border-radius:17px;padding:13px 14px;margin-bottom:9px;box-shadow:0 4px 14px rgba(60,38,22,.05)}
+.article .meta{font-size:10.5px;font-weight:700;color:var(--accent);letter-spacing:.03em}
+.article b{display:block;font-family:var(--serif);font-size:16px;line-height:1.35;margin:4px 0}
+.article p{font-size:11.5px;color:var(--ink2);line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.article .tags{display:flex;gap:5px;margin-top:8px}
+.article .tags i{font-style:normal;font-size:10px;font-weight:700;padding:3px 7px;border-radius:999px;background:var(--accent-soft);color:#b93b18}
+.screen-nav{position:absolute;left:15px;right:15px;bottom:17px;display:flex;justify-content:space-around;align-items:center;background:rgba(255,255,255,.76);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.85);border-radius:999px;padding:9px 5px;font-size:9.5px;font-weight:700;color:var(--ink3);box-shadow:0 14px 28px rgba(40,28,18,.14)}
+.screen-nav span{display:flex;flex-direction:column;align-items:center;gap:4px;width:50px}
+.screen-nav .ico{width:15px;height:15px;border:1.6px solid currentColor;border-radius:5px;display:block}
+.screen-nav .on{color:var(--accent)}
+.float-card{position:absolute;background:rgba(255,253,248,.94);border:1px solid var(--line);border-radius:17px;padding:12px 14px;box-shadow:0 16px 36px rgba(60,38,22,.14);backdrop-filter:blur(10px);font-size:11.5px;font-weight:700;color:var(--ink2);z-index:2}
+.float-card b{display:block;font-size:13px;color:var(--ink);margin-bottom:2px}
+.float-card.one{right:-6px;top:12%;transform:rotate(1.5deg)}
+.float-card.two{left:-12px;bottom:11%;transform:rotate(-1.5deg)}
+.float-card .pill{display:inline-block;margin-top:6px;font-size:10px;font-weight:800;padding:3px 7px;border-radius:999px;background:var(--accent-soft);color:#b93b18}
+
+/* Trust strip */
+.trust{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:22px 0}
+.trust-in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px 24px;font-size:12.5px;font-weight:700;color:var(--ink2)}
+.trust-in span{display:inline-flex;align-items:center;gap:8px}
+.trust-in i{width:6px;height:6px;border-radius:50%;background:var(--accent);display:inline-block}
+
+/* Sections */
+.band{background:linear-gradient(180deg,rgba(255,253,248,.45),rgba(255,253,248,0))}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.card{background:rgba(255,253,248,.82);border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:0 8px 16px rgba(70,45,26,.04)}
+.card h3{font-size:20px;margin:14px 0 7px;letter-spacing:-.02em}
+.card p{font-size:14px;color:var(--ink2)}
+.card .ico{width:40px;height:40px;border-radius:13px;background:#f2e7d8;display:grid;place-items:center;color:#c54825}
+.card .ico svg{width:21px;height:21px}
+.feature.dark{background:linear-gradient(145deg,var(--dark),var(--dark2) 58%,var(--dark3));color:#fff4e9;border-color:rgba(255,213,177,.18);box-shadow:0 18px 38px rgba(48,28,17,.20)}
+.feature.dark .ico{background:rgba(255,244,233,.1);color:#ffb17e}
+.feature.dark p{color:#d9c5b6}
+.feature.accent{background:linear-gradient(145deg,#f7d7c8,#f3c3af);border-color:rgba(197,72,37,.14)}
+.feature.accent .ico{background:rgba(255,255,255,.55);color:#b93b18}
+.feature.accent p{color:#6e4636}
+
+/* Download */
+.download-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:stretch}
+.download-card{display:flex;flex-direction:column;background:rgba(255,253,248,.88);border:1px solid var(--line);border-radius:26px;padding:24px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.download-card:before{content:"";position:absolute;right:-60px;top:-70px;width:190px;height:190px;border-radius:50%;background:radial-gradient(circle,rgba(226,84,44,.11),transparent 68%);pointer-events:none}
+.download-top{display:flex;align-items:center;justify-content:space-between;gap:12px;position:relative;z-index:1}
+.platform-icon{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;background:#f2e7d8;color:#b93b18}
+.platform-icon svg{width:25px;height:25px}
+.platform-tag{font-size:10px;font-weight:800;letter-spacing:.12em;padding:5px 9px;border-radius:999px;background:var(--accent-soft);color:#b93b18}
+.download-card h3{font-size:25px;margin:16px 0 4px;position:relative;z-index:1}
+.download-sub{font-size:13px;color:var(--accent);font-weight:800;position:relative;z-index:1}
+.download-card p{font-size:13.5px;color:var(--ink2);margin:10px 0 18px;position:relative;z-index:1}
+.download-actions{display:flex;flex-direction:column;gap:9px;margin-top:auto;position:relative;z-index:1}
+.download-actions .btn{width:100%}
+.note{font-size:12px;color:var(--ink3);margin-top:12px;line-height:1.6;position:relative;z-index:1}
+.note b{color:var(--ink2)}
+.platform-meta{display:flex;gap:14px;flex-wrap:wrap;font-size:11.5px;color:var(--ink3);margin-top:10px;font-family:var(--mono)}
+
+/* Modes */
+.dark-panel{background:radial-gradient(760px 420px at 90% 0,rgba(255,122,77,.2),transparent 62%),linear-gradient(145deg,#1f130c,#2d1b12 52%,#412417);color:#fff4e9;border-radius:36px;padding:42px;box-shadow:0 24px 56px rgba(35,20,11,.22);position:relative;overflow:hidden}
+.dark-panel:before{content:"";position:absolute;inset:0;opacity:.20;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.18'/%3E%3C/svg%3E");pointer-events:none}
+.dark-panel .kicker{color:#ffb17e}
+.dark-panel h2{font-size:clamp(30px,3.8vw,44px);margin:9px 0 10px;position:relative;z-index:1}
+.dark-panel .sub{color:#d9c5b6;max-width:680px;position:relative;z-index:1;font-size:15px}
+.mode-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:28px;position:relative;z-index:1}
+.mode-card{border-radius:22px;padding:22px;border:1px solid rgba(255,244,233,.15);background:rgba(255,244,233,.055)}
+.mode-card.light{background:rgba(255,253,248,.94);color:var(--ink);border-color:rgba(255,244,233,.2)}
+.mode-head{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.mode-label{font-size:10px;font-weight:800;letter-spacing:.16em;color:#ffb17e}
+.mode-card.light .mode-label{color:#b45538}
+.mode-badge{font-size:10px;font-weight:800;padding:4px 8px;border-radius:999px;color:#fff4e9;background:rgba(255,122,77,.18);border:1px solid rgba(255,164,120,.30)}
+.mode-card.light .mode-badge{color:#b93b18;background:var(--accent-soft);border-color:transparent}
+.mode-card h3{font-size:26px;margin:10px 0 3px}
+.mode-card .en{font-family:Georgia,serif;font-style:italic;font-size:14px;color:#d6bfb0}
+.mode-card.light .en{color:var(--ink3)}
+.mode-card ul{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-direction:column;gap:9px}
+.mode-card li{display:flex;gap:9px;align-items:flex-start;font-size:13.5px;color:#f4e2d4}
+.mode-card.light li{color:var(--ink2)}
+.mode-card li:before{content:"✓";width:17px;height:17px;border-radius:50%;background:rgba(255,122,77,.2);color:#ffb17e;display:grid;place-items:center;font-size:9px;font-weight:900;flex:0 0 auto;margin-top:2px}
+.mode-card.light li:before{background:var(--accent-soft);color:#b93b18}
+.mode-card li small{display:block;font-size:11.5px;color:#b79f8e;margin-top:1px}
+.mode-card.light li small{color:var(--ink3)}
+
+/* Models */
+.model-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.model-card{border-radius:24px;padding:25px;border:1px solid var(--line);background:rgba(255,253,248,.85)}
+.model-card.dark{background:linear-gradient(145deg,var(--dark),var(--dark2) 58%,var(--dark3));color:#fff4e9;border-color:rgba(255,213,177,.18)}
+.model-card h3{font-size:24px;margin:12px 0 8px}
+.model-card p{font-size:14px;color:var(--ink2)}
+.model-card.dark p{color:#d9c5b6}
+.model-list{list-style:none;padding:0;margin:16px 0 0;display:flex;flex-direction:column;gap:8px;font-size:13px;color:var(--ink2)}
+.model-card.dark .model-list{color:#e5d2c2}
+.model-list li{display:flex;gap:8px;align-items:flex-start}
+.model-list li:before{content:"•";color:var(--accent);font-weight:900}
+.model-card.dark .model-list li:before{color:#ff9a66}
+.model-fields{display:grid;gap:7px;margin-top:16px}
+.model-field{border-radius:12px;padding:9px 12px;background:rgba(0,0,0,.2);border:1px solid rgba(255,244,233,.10);font-family:var(--mono);font-size:11px;color:#e8d7c8;display:flex;justify-content:space-between;gap:8px}
+.model-field b{color:#ffb17e;font-family:var(--sans);font-size:10px;letter-spacing:.08em}
+.model-field span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* Pricing */
+.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.plan{background:rgba(255,253,248,.84);border:1px solid var(--line);border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:9px;box-shadow:0 8px 18px rgba(70,45,26,.04)}
+.plan.featured{background:linear-gradient(145deg,var(--dark),var(--dark2) 58%,var(--dark3));color:#fff4e9;border-color:rgba(255,213,177,.18);box-shadow:0 18px 38px rgba(48,28,17,.2)}
+.plan-name{font-size:12px;font-weight:800;letter-spacing:.12em;color:var(--accent)}
+.plan.featured .plan-name{color:#ffb17e}
+.plan .price{font-family:var(--serif);font-size:40px;font-weight:900;letter-spacing:-.04em;line-height:1.1}
+.plan .price small{font-family:var(--sans);font-size:13px;font-weight:600;color:var(--ink3);letter-spacing:0}
+.plan.featured .price small{color:#d6bfb0}
+.plan ul{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:7px;font-size:13.5px;color:var(--ink2)}
+.plan.featured ul{color:#e8d5c5}
+.plan li{display:flex;gap:8px;align-items:flex-start}
+.plan li:before{content:"✓";width:17px;height:17px;border-radius:50%;background:var(--accent-soft);color:#b93b18;display:grid;place-items:center;font-size:9px;font-weight:900;flex:0 0 auto;margin-top:2px}
+.plan.featured li:before{background:rgba(255,122,77,.2);color:#ffb17e}
+.pack-card{background:rgba(255,253,248,.84);border:1px solid var(--line);border-radius:22px;padding:20px 24px;margin-top:14px}
+.pack-card h3{font-family:var(--sans);font-size:14px;font-weight:800;letter-spacing:0;margin:0 0 10px}
+.packs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.pack{border-radius:14px;padding:12px 14px;background:#f3ede2;border:1px solid var(--line-soft);display:flex;justify-content:space-between;align-items:center;gap:8px}
+.pack span{font-size:12.5px;font-weight:700;color:var(--ink2)}
+.pack b{font-size:15px;color:var(--accent);font-weight:800;white-space:nowrap}
+
+/* Release */
+.release-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:32px;align-items:center}
+.release-card{border:1px solid rgba(255,255,255,.14);border-radius:22px;padding:24px;background:rgba(255,255,255,.045);position:relative;z-index:1}
+.release-ver{font-size:12px;font-weight:800;letter-spacing:.08em;color:#ffb17e;font-family:var(--mono)}
+.release-card h3{font-size:25px;margin:7px 0 6px}
+.release-card p{color:#d9c5b6;font-size:14px}
+.release-card ul{margin:12px 0 0;padding-left:18px;color:#d7cab9;font-size:13px}
+.release-card li{margin:5px 0}
+.btn.light{background:rgba(255,255,255,.08);color:#fff4e9;border-color:rgba(255,255,255,.25)}
+.btn.light:hover{border-color:#ffb17e;color:#ffb17e}
+
+/* Legal */
+.legal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+.legal-card{display:flex;flex-direction:column;background:rgba(255,253,248,.82);border:1px solid var(--line);border-radius:22px;padding:21px;transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease}
+.legal-card:hover{transform:translateY(-2px);border-color:rgba(226,84,44,.45);box-shadow:0 14px 30px rgba(70,45,26,.09)}
+.legal-card .no{font-family:var(--mono);font-size:11px;color:var(--accent);font-weight:700;letter-spacing:.08em}
+.legal-card h3{font-family:var(--sans);font-size:17px;font-weight:800;letter-spacing:0;margin:9px 0 6px}
+.legal-card p{font-size:13px;color:var(--ink2);flex:1}
+.legal-card .go{font-size:12px;font-weight:800;color:var(--accent);margin-top:14px}
+
+/* Footer */
+footer.site{border-top:1px solid var(--line);padding:34px 0 46px;font-size:12.5px;color:var(--ink3)}
+.foot-grid{display:grid;grid-template-columns:1.2fr .9fr 1.3fr;gap:26px}
+footer.site h4{font-family:var(--sans);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2);margin:0 0 10px}
+.foot-links{display:flex;flex-wrap:wrap;gap:8px 14px;color:var(--ink2)}
+.foot-links a:hover{color:var(--accent)}
+.foot-bottom{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;border-top:1px solid var(--line-soft);margin-top:26px;padding-top:18px;font-size:11.5px}
+.foot-brand{display:flex;align-items:center;gap:10px;color:var(--ink);font-weight:800;margin-bottom:10px}
+.foot-brand img{width:30px;height:30px;border-radius:9px}
+
+/* Responsive */
+@media(max-width:960px){
+  .nav-links{gap:16px;font-size:13px}
+  .hero{grid-template-columns:1fr;gap:18px;padding-top:44px;min-height:0}
+  .phone-stage{padding-top:6px}
+  .float-card.one{right:4%}.float-card.two{left:4%}
+  .download-grid,.grid-3,.legal-grid{grid-template-columns:1fr 1fr}
+  .release-grid{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  .dark-panel{padding:28px;border-radius:28px}
+}
+@media(max-width:680px){
+  .wrap{width:min(100% - 28px,1160px)}
+  .nav-links{display:none}
+  section{padding:52px 0}
+  .hero{padding-top:32px}
+  .hero-actions .btn{flex:1 1 auto}
+  .download-grid,.grid-3,.legal-grid,.model-grid,.mode-grid,.pricing-grid,.packs,.foot-grid{grid-template-columns:1fr}
+  .dark-panel{padding:22px;border-radius:24px}
+  .float-card{display:none}
+  .phone{transform:none}
+  .trust-in{font-size:11.5px}
+}
 </style>
 </head>
 <body>
-<nav class="top"><div class="wrap nav-in"><a class="brand" href="#top"><span class="mark">未</span>未读</a><div class="links"><a href="#features">功能</a><a href="#pricing">定价</a><a href="#ai-models">AI 模型</a><a href="#release">更新</a><a href="#download">下载</a></div><a class="btn ghost" href="#download" style="padding:8px 15px;font-size:13px">获取应用</a></div></nav>
+<header class="site">
+  <div class="wrap nav">
+    <a class="brand" href="#top"><img src="assets/icon.png" alt="未读图标"><span>未读<small>WEIDU</small></span></a>
+    <nav class="nav-links" aria-label="主导航">
+      <a href="#features">功能</a>
+      <a href="#download">下载</a>
+      <a href="#pricing">定价</a>
+      <a href="#models">模型</a>
+      <a href="#legal">协议</a>
+      <a href="#release">更新</a>
+    </nav>
+    <a class="nav-cta" href="#download">获取应用 <span aria-hidden="true">→</span></a>
+  </div>
+</header>
+
 <main id="top">
-<div class="wrap hero">
-  <div>
-    <div class="eyebrow">RSS READER · AI DAILY · MADE QUIET</div>
-    <h1>把注意力，<br>留给值得读的内容。</h1>
-    <p class="lead">未读把精选订阅、云端日报与周报月报、AI 播客和离线阅读放进一本安静的阅读器里。<br>没有信息流广告，没有无穷无尽的下拉——只有你想读的东西。</p>
-    <div class="actions"><a class="btn primary" id="download-top" href="#download">↓ 下载 Android 版</a><a class="btn ghost" href="#features">看看能做什么</a></div>
-    <div class="meta" id="version-line">正在读取最新版本…</div>
-    <div class="chips"><span class="chip">精选订阅</span><span class="chip">AI 晨报</span><span class="chip">播客</span><span class="chip">云端同步</span><span class="chip">液态玻璃</span></div>
+  <section class="hero wrap">
+    <div>
+      <div class="eyebrow">RSS READER · AI BRIEF · PODCAST · PRIVACY FIRST</div>
+      <h1>把注意力，<br><span class="nowrap">留给<em>值得读</em>的内容。</span></h1>
+      <p class="lead"><strong>未读 Weidu</strong> 是一款由 AI 辅助的 RSS 阅读器。订阅你真正关心的来源，让每日晨报、摘要翻译、文章播客与云端同步帮你少刷一点，多读一点。也可以完全自配置兼容 OpenAI 接口的大模型。</p>
+      <div class="hero-actions">
+        <a class="btn primary" href="#download" id="hero-download">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M5 20h14"/></svg>
+          下载未读
+        </a>
+        <a class="btn" href="https://pub-1b14460a907047b08b2f4c150e637a9c.r2.dev/releases/Weidu-0.5.18-v195-macos-arm64.dmg" target="_blank" rel="noopener">macOS DMG</a>
+        <a class="btn" href="https://apps.apple.com/app/id6833311439" target="_blank" rel="noopener">App Store</a>
+      </div>
+      <div class="version-line"><span class="badge-dot"></span><span id="version-line">最新 0.5.18 · build 195 · App Store 订阅与 R2 云同步</span></div>
+      <div class="chips">
+        <span class="chip">RSS / OPML</span><span class="chip">每日晨报</span><span class="chip">AI 播客</span>
+        <span class="chip">自配置大模型</span><span class="chip">隐私模式 / 完全模式</span><span class="chip">多端同步</span>
+      </div>
+    </div>
+    <div class="phone-stage">
+      <div class="blob"></div>
+      <div class="float-card one"><b>隐私模式 / 完全模式</b>关闭未读自建云入口<span class="pill">一键切换</span></div>
+      <div class="float-card two"><b>自配置大模型</b>OpenAI 兼容 · 密钥仅存本机<span class="pill">BYOK</span></div>
+      <div class="phone" aria-label="未读应用界面示意">
+        <div class="screen">
+          <div class="status"><span>12:42</span><span>5G · 已同步</span></div>
+          <h3>今日</h3>
+          <div class="date">12 月 24 日 · 今日未读 29 篇</div>
+          <div class="tabs"><span class="on">推荐</span><span>最新</span><span>收藏</span></div>
+          <div class="article"><div class="meta">科技观察 · 8 分钟</div><b>为什么我们越来越需要慢阅读</b><p>当信息越来越快，真正稀缺的不是内容，而是把注意力放回一件事上的能力。</p><div class="tags"><i>收藏</i><i>划线批注</i></div></div>
+          <div class="article"><div class="meta">设计周刊 · 6 分钟</div><b>一份关于注意力的设计清单</b><p>把一年拆成能带走的方法，而不只是列一串完成的事项。</p></div>
+          <div class="article"><div class="meta">今日播客 · 12 分钟</div><b>从注意力到深度阅读</b><p>戴上耳机，就能开始今天的收听。</p></div>
+          <div class="screen-nav"><span class="on"><i class="ico"></i>今日</span><span><i class="ico"></i>助手</span><span><i class="ico"></i>搜索</span><span><i class="ico"></i>报告</span><span><i class="ico"></i>我的</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="trust">
+    <div class="wrap trust-in">
+      <span><i></i>本地优先 · 离线可读</span>
+      <span><i></i>自配置大模型 · 密钥不进云端</span>
+      <span><i></i>完全模式 / 隐私模式</span>
+      <span><i></i>iOS · macOS · Android</span>
+      <span><i></i>云端服务部署于中国大陆境内</span>
+    </div>
   </div>
-  <div class="phone-wrap"><div class="blob"></div><div class="phone"><div class="screen">
-    <div class="status"><span>12:42</span><span>5G ▮▮▮</span></div>
-    <h3>今日</h3><div class="date">12 月 22 日 · 周二 · 今日未读 29 篇</div>
-    <div class="tabs"><span class="on">推荐</span><span>最新</span><span>收藏</span></div>
-    <div class="card"><div class="mini">少数派 · 2 小时前</div><b>回顾 2026：我的远程工作、开源与商业化</b><p>把一年拆成能带走的方法，而不只是列一串完成的事项。</p></div>
-    <div class="card"><div class="mini">爱范儿 · 3 小时前</div><b>OpenAI 的 AI 集体失控了，开始恋爱、结婚、生孩子？</b><p>一份关于目标漂移的实验记录，和系统与生活世界的边界。</p></div>
-    <div class="card"><div class="mini">奇客 Solidot · 8 小时前</div><b>darktable 5.8.0 释出</b><p>新增模拟胶片的色调映射，HDR 自动对齐，以及 MCP 服务器。</p></div>
-    <div class="navbar"><span class="on"><i class="dot"></i>今日</span><span><i class="dot"></i>助手</span><span><i class="dot"></i>搜索</span><span><i class="dot"></i>报告</span><span><i class="dot"></i>我的</span></div>
-  </div></div></div>
-</div>
-<section id="features"><div class="wrap">
-  <div class="kicker">WHAT'S INSIDE</div><h2>为阅读而设计，<br>不为停留时长。</h2><p class="sub">从订阅到读完之后，未读把每一步都做轻一点。UI 使用 Miuix / HyperOS 风格，支持通透到动态高斯模糊的液态玻璃材质。</p>
-  <div class="grid">
-    <article class="feature"><div class="ico">◌</div><h3>精选订阅</h3><p>RSS、OPML 导入，订阅源集中管理。列表是卡片，点击卡片展开成一镜到底的阅读页。</p></article>
-    <article class="feature"><div class="ico">✦</div><h3>云端日报 · 周报 · 月报</h3><p>每天从你同步的全部订阅里选出值得看的条目，写出具体摘要；点一下就回到本机文章。</p></article>
-    <article class="feature"><div class="ico">▶</div><h3>AI 播客</h3><p>把今天的文章编成口播稿，用完整原文逐篇撰写、校验结尾，再合成一期带日期的播客封面。</p></article>
-    <article class="feature"><div class="ico">☁</div><h3>云端同步</h3><p>订阅、收藏、划线跨设备同步。云端服务自主可控，使用 Supabase 提供账号、日报与更新。</p></article>
-    <article class="feature"><div class="ico">◐</div><h3>液态玻璃</h3><p>模糊度、边缘宽度、光晕深度、边缘亮度与受光方式都能调；实时预览，满意后再决定。</p></article>
-    <article class="feature"><div class="ico">≡</div><h3>离线优先</h3><p>原文、阅读进度、批注和播客音频都留在本机。断网时依然能读，依然能听。</p></article>
-  </div>
-</div></section>
-<section id="pricing"><div class="wrap">
-  <div class="kicker">PRICING</div><h2>免费开始，按需升级。</h2><p class="sub">下载与注册免费，基础 RSS 阅读和每日云端日报可免费使用；需要更多 AI 额度与周报月报时再订阅 Pro。价格以美元（USD）计。</p>
-  <div class="pricing-grid">
-    <article class="plan"><div class="plan-name">免费版</div><div class="price">$0</div><ul><li>RSS、OPML 导入与离线阅读</li><li>本地检索、收藏与批注</li><li>每日云端日报</li><li>每月 5,000 AI 积分（注册奖励计入首月额度）</li></ul></article>
-    <article class="plan"><div class="plan-name">Pro 月会员</div><div class="price">$2.99<small> / 月</small></div><ul><li>包含免费版全部功能</li><li>AI 周报与月报</li><li>每月 20,000 AI 积分</li><li>首次订阅 7 天试用，到期自动续费；可随时取消</li></ul></article>
-    <article class="plan featured"><div class="plan-name">Pro 年会员</div><div class="price">$29.90<small> / 年</small></div><ul><li>包含免费版全部功能</li><li>AI 周报与月报</li><li>每月 20,000 AI 积分</li><li>首次订阅 7 天试用，到期按年自动续费；可随时取消</li></ul></article>
-  </div>
-  <div class="pack-card"><b>一次性 AI 积分包（不自动续费）</b><div class="packs"><div class="pack"><b>$0.99</b><span>10,000 积分</span></div><div class="pack"><b>$1.99</b><span>20,000 积分</span></div><div class="pack"><b>$4.99</b><span>50,000 积分</span></div></div></div>
-  <p class="note">订阅与积分通过应用内 Waffo 托管结算页购买；最终价格、税费和优惠以结算页为准。Pro 取消后当前周期仍可使用，下一周期不再扣费；积分包为一次性购买。详见<a href="subscription.html" style="text-decoration:underline">《订阅协议》</a>。</p>
-</div></section>
-<section id="ai-models"><div class="wrap">
-  <div class="kicker">AI MODELS &amp; CONTENT SAFETY</div><h2>AI 模型透明，生成有边界。</h2><p class="sub">以下是未读 AI 功能实际使用的模型，不使用模糊的“AI 引擎”说法。</p>
-  <div class="grid">
-    <article class="feature"><div class="ico">✦</div><h3>云端文字生成</h3><p>AI 摘要、日报、周报、月报与 AI 播客口播稿：<strong>小米 MiMo mimo-v2.6-flash</strong>。</p></article>
-    <article class="feature"><div class="ico">▶</div><h3>云端语音合成</h3><p>AI 播客与在线朗读：<strong>小米 MiMo mimo-v2.5-tts</strong>；本地朗读可使用 Sherpa-ONNX / Kokoro 本地语音模型。</p></article>
-    <article class="feature"><div class="ico">文</div><h3>本地翻译</h3><p>中文↔English：Google ML Kit 本地翻译模型；简体↔繁體：OpenCC 字符表。用户也可以配置自己的模型服务商。</p></article>
-  </div>
-  <p class="note">禁止 AI 生成色情/NSFW、暴力血腥、仇恨言论、儿童不安全内容、深度伪造/冒充和侵权内容。查看<a href="aigc.html" style="text-decoration:underline">《AIGC 使用规范》</a>中的违规处置、举报渠道与内容审核机制。</p>
-</div></section>
-<section id="release"><div class="wrap dark">
-  <div><div class="kicker">LATEST RELEASE</div><h2 style="font-size:38px;margin-top:8px">变好，<br>但别打扰。</h2><p class="sub">更新由未读云端统一提供。每次版本都尽量让阅读更顺、更清楚。</p><a class="btn ghost" href="#download" style="margin-top:18px;color:#f7efe4;border-color:rgba(255,255,255,.25)">下载最新版本</a></div>
-  <div class="release" id="release-card"><div class="ver" id="release-ver">读取中…</div><h3 id="release-title">未读</h3><p id="release-summary">正在连接未读云端…</p><ul id="release-notes"></ul></div>
-</div></section>
-<div class="wrap"><div class="download" id="download">
-  <div><h2>今天，读点值得的。</h2><p id="download-line">Android · 下载最新安装包</p></div>
-  <div class="actions" style="margin:0"><a class="btn primary" id="download-main" href="#release">下载 Android APK</a></div>
-</div><footer class="foot"><span>未读 · Weidu · 把注意力留给值得读的内容</span><span class="foot-links"><a href="terms.html">服务条款</a><a href="privacy.html">隐私政策</a><a href="subscription.html">订阅协议</a><a href="aigc.html">AIGC 使用规范</a><a href="#pricing">定价</a><a href="https://github.com/trueWangSyutung">GitHub</a></span><span class="foot-links"><a href="mailto:wangxudong@stud.tjut.edu.cn">客服邮箱：wangxudong@stud.tjut.edu.cn</a><a href="https://work.weixin.qq.com/kfid/kfc6f8e4e5f7506d932" target="_blank" rel="noopener">在线客服</a></span></footer></div>
+
+  <section id="download" class="band">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="kicker">DOWNLOAD</div>
+        <h2>下载未读</h2>
+        <p>选择你的平台。iOS 通过 App Store / TestFlight，macOS 提供 Apple Silicon 直装 DMG，Android 提供按架构区分的签名 APK。</p>
+      </div>
+      <div class="download-grid">
+        <article class="download-card">
+          <div class="download-top">
+            <div class="platform-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="2.5" width="11" height="19" rx="3"/><path d="M10 5h4M11 18.5h2"/></svg></div>
+            <span class="platform-tag">iOS / iPadOS</span>
+          </div>
+          <h3>App Store</h3>
+          <div class="download-sub">iPhone · iPad · 0.5.18 已提交</div>
+          <p>通过 App Store 获取未读。新版本 0.5.18 已上传 App Store Connect；审核通过后可直接在商店下载，审核期间可通过邮件申请 TestFlight 测试邀请。</p>
+          <div class="download-actions">
+            <a class="btn primary" href="https://apps.apple.com/app/id6833311439" target="_blank" rel="noopener">前往 App Store</a>
+            <a class="btn" href="mailto:wangxudong@oac.ac.cn?subject=%E6%9C%AA%E8%AF%BB%20TestFlight%20%E6%B5%8B%E8%AF%95%E9%82%80%E8%AF%B7">申请 TestFlight 邀请</a>
+          </div>
+          <div class="note">若 App Store 暂显示不可用，说明当前版本仍在审核 / 灰度中。</div>
+        </article>
+
+        <article class="download-card">
+          <div class="download-top">
+            <div class="platform-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="12.5" rx="2"/><path d="M8 20h8M12 16.5V20"/></svg></div>
+            <span class="platform-tag">macOS</span>
+          </div>
+          <h3>macOS</h3>
+          <div class="download-sub">Apple Silicon · v0.5.18</div>
+          <p>包含完整桌面端、个人 Agent、本地模型与液态玻璃界面。下载 DMG 后拖入「应用程序」即可使用。</p>
+          <div class="download-actions">
+            <a class="btn primary" href="https://pub-1b14460a907047b08b2f4c150e637a9c.r2.dev/releases/Weidu-0.5.18-v195-macos-arm64.dmg" target="_blank" rel="noopener">下载 macOS DMG</a>
+          </div>
+          <div class="platform-meta"><span>arm64</span><span>约 105 MB</span><span>DMG</span></div>
+          <div class="note"><b>首次打开提示：</b>当前为未签名直装包，请在 Finder 中右键 App 选择「打开」，或在「系统设置 → 隐私与安全性」中允许打开。</div>
+        </article>
+
+        <article class="download-card">
+          <div class="download-top">
+            <div class="platform-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8a5 5 0 0 1 10 0v8a5 5 0 0 1-10 0V8Z"/><path d="M12 3v13M3 11v2M21 11v2M5.5 7l1.5 1.2M18.5 7 17 8.2M5.5 17 7 15.8M18.5 17 17 15.8"/></svg></div>
+            <span class="platform-tag">Android</span>
+          </div>
+          <h3>Android</h3>
+          <div class="download-sub">v0.5.18 · build 195 · 签名 APK</div>
+          <p>直接在浏览器下载安装，支持 Live Update 进度通知与后台播客。按设备架构提供独立安装包。</p>
+          <div class="download-actions">
+            <a class="btn primary" id="android-arm64" href="https://pub-1b14460a907047b08b2f4c150e637a9c.r2.dev/releases/Weidu-0.5.18-v195-arm64-v8a.apk" target="_blank" rel="noopener">下载 arm64-v8a APK</a>
+            <a class="btn" id="android-x86_64" href="https://pub-1b14460a907047b08b2f4c150e637a9c.r2.dev/releases/Weidu-0.5.18-v195-x86_64.apk" target="_blank" rel="noopener">下载 x86_64 APK</a>
+          </div>
+          <div class="platform-meta" id="android-meta"><span>arm64-v8a</span><span>x86_64</span><span>约 57 MB</span></div>
+          <div class="note">首次安装需允许浏览器「安装未知应用」。部分厂商系统可能提示风险，请确认下载地址为本站官方链接。</div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="kicker">WHAT'S INSIDE</div>
+        <h2>为阅读而设计，<br>不为停留时长。</h2>
+        <p>从订阅、阅读到听播客，未读把每一步做轻一点。没有信息流广告，也没有无穷无尽的下拉。</p>
+      </div>
+      <div class="grid-3">
+        <article class="card feature">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16.5A1.5 1.5 0 0 1 18.5 21H6.5A2.5 2.5 0 0 1 4 18.5v-13Z"/><path d="M4 17.5A2.5 2.5 0 0 1 6.5 15H20"/><path d="M8 7.5h8M8 11h6"/></svg></div>
+          <h3>安静地读</h3><p>RSS / OPML 导入、收藏、划线批注、正文抽取与多端同步。原文、阅读进度和批注都能留在本机，离线也能继续读。</p>
+        </article>
+        <article class="card feature">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></svg></div>
+          <h3>每日晨报</h3><p>云端日报按你的订阅定时生成，支持推送提醒；点开就能回到本机原文。Pro 还可获得 AI 周报与月报。</p>
+        </article>
+        <article class="card feature accent">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.7 5.1L19 10l-5.3 1.9L12 17l-1.7-5.1L5 10l5.3-1.9L12 3Z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16Z"/></svg></div>
+          <h3>自配置大模型</h3><p>兼容 OpenAI 接口：自定义 Base URL、模型与 API Key。密钥只保存在本机，请求由设备直连服务商，未读云端不中转、不保存。</p>
+        </article>
+        <article class="card feature">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="13" width="4" height="6" rx="1.5"/><rect x="17" y="13" width="4" height="6" rx="1.5"/><path d="M19 19a3 3 0 0 1-3 2h-2"/></svg></div>
+          <h3>把文章变成播客</h3><p>支持云端 TTS、设备直连 MiMo 与本地 Sherpa。后台生成、跟读高亮、逐段展示口播文本，还能生成分享链接与二维码。</p>
+        </article>
+        <article class="card feature dark">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="14" height="10" rx="2.5"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10"/><circle cx="12" cy="15" r="1.2" fill="currentColor"/></svg></div>
+          <h3>隐私模式 / 完全模式</h3><p>完全模式开启未读云端与全部在线能力；隐私模式关闭所有未读自建云入口，仅保留本地阅读、RSS 与自配模型。</p>
+        </article>
+        <article class="card feature">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5h16M4 12h10M4 17.5h7"/><circle cx="18" cy="12" r="2.5"/><circle cx="15" cy="17.5" r="2"/></svg></div>
+          <h3>私人 AI 助手</h3><p>工具调用、技能、MCP 客户端与服务端、多 Agent 委派。可以围绕你订阅的内容提问、总结、引用，也可以接入自己的服务商。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="modes" style="padding-top:0">
+    <div class="wrap">
+      <div class="dark-panel">
+        <div class="kicker">TWO MODES</div>
+        <h2>两种模式，你做主。</h2>
+        <p class="sub">想要完整云端能力，或是不希望使用未读自建云？一键切换，随时可在「我的 → 隐私与安全」更改。自配置大模型与本地服务在隐私模式下仍可使用。</p>
+        <div class="mode-grid">
+          <article class="mode-card">
+            <div class="mode-head"><span class="mode-label">FULL MODE</span><span class="mode-badge">全部在线能力</span></div>
+            <h3>完全模式</h3><div class="en">Full mode</div>
+            <ul>
+              <li><span>未读云端同步、每日晨报与推送<small>账号、收藏、批注跨设备同步</small></span></li>
+              <li><span>云端 AI、云端 TTS 与积分<small>按实际 Token / 字符用量结算</small></span></li>
+              <li><span>云端播客、分享与会员权益<small>AI 周报、月报与积分包</small></span></li>
+              <li><span>云端模型开箱即用<small>小米 MiMo 系列模型</small></span></li>
+            </ul>
+          </article>
+          <article class="mode-card light">
+            <div class="mode-head"><span class="mode-label">PRIVACY MODE</span><span class="mode-badge">云端入口关闭</span></div>
+            <h3>隐私模式</h3><div class="en">Privacy mode</div>
+            <ul>
+              <li><span>关闭所有未读自建云入口<small>登录、同步、云端 AI、日报、会员、云 TTS、分享与更新检查</small></span></li>
+              <li><span>保留本地 RSS 与阅读<small>订阅、收藏、批注与离线缓存照常可用</small></span></li>
+              <li><span>可自配置大模型服务商<small>密钥仅存本机，设备直连所选服务商</small></span></li>
+              <li><span>本地模型与第三方服务可用<small>不发送任何未读云端请求</small></span></li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="models" class="band">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="kicker">AI MODELS &amp; BYOK</div>
+        <h2>你的模型，你做主。</h2>
+        <p>既可以使用未读云端模型，也可以接入自己的 OpenAI 兼容服务商。两种方式自由切换。</p>
+      </div>
+      <div class="model-grid">
+        <article class="model-card">
+          <span class="kicker">WEIDU CLOUD</span>
+          <h3>未读云端模型</h3>
+          <p>开箱即用，按实际用量扣除积分。云端 AI 与云端 TTS 由未读云端服务统一接入，支持积分预留、结算与失败退回。</p>
+          <ul class="model-list">
+            <li>云端文字模型：小米 MiMo 系列模型</li>
+            <li>云端语音合成：MiMo TTS（mimo-v2.5-tts）</li>
+            <li>AI 请求按输入 / 缓存 / 输出 Token 结算</li>
+            <li>云端 TTS 按字符结算，失败自动退回</li>
+          </ul>
+          <p class="note">详细规则见 <a href="subscription.html" style="color:var(--accent);text-decoration:underline">《订阅协议》</a> 与 <a href="aigc.html" style="color:var(--accent);text-decoration:underline">《AIGC 使用规范》</a>。</p>
+        </article>
+        <article class="model-card dark">
+          <span class="kicker">BRING YOUR OWN KEY</span>
+          <h3>自配置大模型</h3>
+          <p style="color:#fff4e9">自定义接口地址、模型与 API Key，适配兼容 OpenAI Chat Completions 接口的服务商。密钥只保存在本机，调用由设备直接发送给你选择的服务商。</p>
+          <div class="model-fields">
+            <div class="model-field"><b>BASE URL</b><span>https://api.example.com/v1</span></div>
+            <div class="model-field"><b>MODEL</b><span>your-model</span></div>
+            <div class="model-field"><b>API KEY</b><span>•••••••••••••••• · 仅存本机</span></div>
+          </div>
+          <ul class="model-list">
+            <li>密钥仅存本机，未读云端不中转、不保存</li>
+            <li>可随时切回未读云端模型</li>
+            <li>费用与条款由所选服务商决定</li>
+            <li>隐私模式下仍可使用自配置服务商</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="kicker">PRICING</div>
+        <h2>免费开始，按需升级。</h2>
+        <p>下载与注册免费。免费版每月 5,000 积分，覆盖每日云端日报与云端 AI / TTS 按量使用；需要更多额度与 AI 周报、月报时再订阅 Pro。</p>
+      </div>
+      <div class="pricing-grid">
+        <article class="plan">
+          <div class="plan-name">FREE · 免费版</div>
+          <div class="price">$0</div>
+          <ul>
+            <li>RSS / OPML 导入与离线阅读</li>
+            <li>本地检索、收藏与批注</li>
+            <li>每日云端日报</li>
+            <li>每月 5,000 AI 积分</li>
+            <li>可自配置大模型</li>
+          </ul>
+        </article>
+        <article class="plan">
+          <div class="plan-name">PRO MONTHLY · 月会员</div>
+          <div class="price">$3.99<small> / 月</small></div>
+          <div class="note">iOS App Store：$4.59 / 月</div>
+          <ul>
+            <li>包含免费版全部功能</li>
+            <li>AI 周报与月报</li>
+            <li>每月 20,000 AI 积分</li>
+            <li>首次订阅 7 天试用</li>
+            <li>到期自动续费，可随时取消</li>
+          </ul>
+        </article>
+        <article class="plan featured">
+          <div class="plan-name">PRO YEARLY · 年会员</div>
+          <div class="price">$39.90<small> / 年</small></div>
+          <div class="note">iOS App Store：$45.90 / 年</div>
+          <ul>
+            <li>包含免费版全部功能</li>
+            <li>AI 周报与月报</li>
+            <li>每月 20,000 AI 积分</li>
+            <li>首次订阅 7 天试用</li>
+            <li>按年自动续费，可随时取消</li>
+          </ul>
+        </article>
+      </div>
+      <div class="pack-card">
+        <h3>一次性 AI 积分包（不自动续费）</h3>
+        <div class="packs">
+          <div class="pack"><span>5,000 积分</span><b>$1</b></div>
+          <div class="pack"><span>20,000 + 8,000 赠送</span><b>$4.99</b></div>
+          <div class="pack"><span>50,000 + 10,000 赠送</span><b>$8.99</b></div>
+        </div>
+        <p class="note">云端 TTS 100 积分 / 千字符，每次最少 1 积分；云端 AI 当前每千 Token：输入 12、缓存输入 3、输出 48 积分。订阅与积分通过应用内 Waffo 托管结算页购买，最终价格、税费与优惠以结算页为准。详见 <a href="subscription.html" style="color:var(--accent);text-decoration:underline">《订阅协议》</a>。</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="release" style="padding-top:0">
+    <div class="wrap">
+      <div class="dark-panel">
+        <div class="release-grid">
+          <div>
+            <div class="kicker">LATEST RELEASE</div>
+            <h2>变好，<br>但别打扰。</h2>
+            <p class="sub">更新信息由未读云端统一提供。每次版本都尽量让阅读更顺、更清楚。</p>
+            <a class="btn light" href="#download" style="margin-top:18px">下载最新版本</a>
+          </div>
+          <div class="release-card" id="release-card">
+            <div class="release-ver" id="release-ver">v0.5.18 · build 195</div>
+            <h3 id="release-title">未读 0.5.18</h3>
+            <p id="release-summary">AI 摘要修复：不再显示整篇全文</p>
+            <ul id="release-notes">
+              <li>修复部分文章 AI 摘要显示为整篇全文的问题，云端摘要输出上限提升至 8192 token。</li>
+              <li>摘要解析失败时改为提取式短摘要，不再回退整篇正文；截断 JSON 也可恢复概述。</li>
+              <li>旧缓存摘要打开文章时自动清洗，概述保持精炼，要点、事实与术语解释完整保留。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="legal" class="band">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="kicker">LEGAL &amp; AGREEMENTS</div>
+        <h2>所有协议</h2>
+        <p>使用未读前，请阅读以下协议与规范。它们说明服务的边界、数据处理方式、订阅规则与内容安全要求。</p>
+      </div>
+      <div class="legal-grid">
+        <a class="legal-card" href="terms.html">
+          <span class="no">01 / TERMS</span><h3>用户协议</h3>
+          <p>服务内容、账号与同步、会员与积分、AI 与自定义模型、使用限制及权利与联系。</p>
+          <span class="go">查看用户协议 →</span>
+        </a>
+        <a class="legal-card" href="privacy.html">
+          <span class="no">02 / PRIVACY</span><h3>隐私协议</h3>
+          <p>本地数据、云端同步与日报、AI 与自定义模型、推送、保存与删除，以及第三方与跨境说明。</p>
+          <span class="go">查看隐私协议 →</span>
+        </a>
+        <a class="legal-card" href="crossborder.html">
+          <span class="no">03 / CROSS-BORDER</span><h3>跨境数据传输协议</h3>
+          <p>云端服务位于中国大陆境内；仅针对 Cloudflare R2、Waffo / Apple App Store 支付与自选境外模型服务商单独授权。</p>
+          <span class="go">查看跨境协议 →</span>
+        </a>
+        <a class="legal-card" href="subscription.html">
+          <span class="no">04 / SUBSCRIPTION</span><h3>订阅协议</h3>
+          <p>Pro 月会员、年会员、AI 积分包、试用与自动续费、积分与 AI 用量、取消与退款规则。</p>
+          <span class="go">查看订阅协议 →</span>
+        </a>
+        <a class="legal-card" href="aigc.html">
+          <span class="no">05 / AIGC</span><h3>AIGC 使用规范</h3>
+          <p>AI 模型说明、六类禁止生成内容、违规识别与处置、用户举报渠道与平台内容审核机制。</p>
+          <span class="go">查看 AIGC 规范 →</span>
+        </a>
+        <a class="legal-card" href="font.html">
+          <span class="no">06 / FONT</span><h3>字体协议</h3>
+          <p>应用内置霞鹜文楷 LXGW WenKai GB Screen 字体的许可信息与 SIL Open Font License 1.1 全文。</p>
+          <span class="go">查看字体协议 →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site">
+    <div class="wrap">
+      <div class="foot-grid">
+        <div>
+          <div class="foot-brand"><img src="assets/icon.png" alt="未读"><span>未读 Weidu</span></div>
+          <p>把注意力留给值得读的内容。<br>由未读自建云端服务提供支持，文件存储使用 Cloudflare R2，支付结算使用 Waffo（非 iOS）与 Apple App Store（iOS）。</p>
+        </div>
+        <div>
+          <h4>应用</h4>
+          <div class="foot-links">
+            <a href="#download">下载</a><a href="#features">功能</a><a href="#pricing">定价</a><a href="#models">AI 模型</a><a href="#release">更新日志</a>
+          </div>
+        </div>
+        <div>
+          <h4>协议与联系</h4>
+          <div class="foot-links">
+            <a href="terms.html">用户协议</a><a href="privacy.html">隐私协议</a><a href="crossborder.html">跨境数据传输协议</a><a href="subscription.html">订阅协议</a><a href="aigc.html">AIGC 使用规范</a><a href="font.html">字体协议</a>
+          </div>
+          <div class="foot-links" style="margin-top:10px">
+            <a href="mailto:wangxudong@oac.ac.cn">wangxudong@oac.ac.cn</a>
+            <a href="https://work.weixin.qq.com/kfid/kfc6f8e4e5f7506d932" target="_blank" rel="noopener">在线客服</a>
+          </div>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <span>© <span id="year">2026</span> 未读 Weidu · 保留所有权利</span>
+        <span>云端服务部署于中国大陆境内 · 隐私模式可关闭所有未读自建云入口</span>
+      </div>
+    </div>
+  </footer>
 </main>
+
 <script>
-(async function(){
-  try{
-    const res=await fetch('https://cndrvyuxcqbswrndjvgr.supabase.co/functions/v1/update',{cache:'no-store'});
-    if(!res.ok) throw new Error('update '+res.status);
-    const m=await res.json();
-    const version=m.versionName||'';
-    const name='未读 '+version;
-    document.getElementById('version-line').textContent='最新 '+version+' · 发布于 '+(m.publishedAt||'—')+(m.sizeBytes?' · '+Math.round(m.sizeBytes/1048576)+' MB':'');
-    document.getElementById('release-ver').textContent=version?('v'+version+' · build '+m.versionCode):'未读';
-    document.getElementById('release-title').textContent=m.title||name;
-    document.getElementById('release-summary').textContent=m.summary||'新的版本已经准备好。';
-    const notes=document.getElementById('release-notes');
-    const sections=Array.isArray(m.sections)?m.sections:[];
-    let count=0;
-    for(const s of sections){
-      for(const item of (s.items||[])){
-        if(count>=4)break; const li=document.createElement('li'); li.textContent=item; notes.appendChild(li); count++;
-      }
-      if(count>=4)break;
-    }
-    const abiParts={};
-    for(const [k,v] of Object.entries(m.assets||{})){
-      const hit=/^android\.([^.]+)\.part(\d+)$/.exec(k);
-      if(hit){(abiParts[hit[1]]||=[]).push([hit[2],v]);}
-    }
-    const abis=Object.keys(abiParts).sort((a,b)=>a==='arm64-v8a'?-1:b==='arm64-v8a'?1:a.localeCompare(b));
-    const stitch=async(abi,link)=>{link.dataset.busy='1';const original=link.textContent;link.textContent='下载中…';
-      try{const parts=abiParts[abi].sort((a,b)=>a[0].localeCompare(b[0])).map(x=>x[1]);const buffers=[];
-        for(const url of parts){const r=await fetch(url);if(!r.ok)throw new Error('HTTP '+r.status);buffers.push(await r.arrayBuffer());}
-        const blob=new Blob(buffers,{type:'application/vnd.android.package-archive'});const u=URL.createObjectURL(blob);
-        const a=document.createElement('a');a.href=u;a.download='Weidu-'+version+'-'+abi+'.apk';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);
-      }catch(err){alert('下载失败，请稍后重试');}
-      link.textContent=original;delete link.dataset.busy;};
-    if(abis.length){
-      ['download-top','download-main'].forEach((id,i)=>{const el=document.getElementById(id);if(!el||!abis[i])return;
-        el.textContent='下载 Android · '+abis[i];el.href=abiParts[abis[i]][0][1];
-        el.addEventListener('click',async ev=>{ev.preventDefault();if(el.dataset.busy)return;await stitch(abis[i],el);});});
-    } else if(m.apkUrl){
-      for(const id of ['download-top','download-main']){document.getElementById(id).href=m.apkUrl;}
-    }
-    document.getElementById('download-line').textContent='Android · v'+version+' · '+abis.join(' / ')+' 分包 · 自动匹配当前设备 ABI';
-  }catch(e){
-    document.getElementById('version-line').textContent='更新源暂时不可用 · 请稍后再试';
-    document.getElementById('release-ver').textContent='未读云端';
-    document.getElementById('release-summary').textContent='请稍后刷新页面查看最新版本。';
+(function(){
+  var yearEl = document.getElementById('year');
+  if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+  var FALLBACK_VERSION = '0.5.18';
+  var FALLBACK_BUILD = '190';
+
+  function setAndroidLink(id, url) {
+    var el = document.getElementById(id);
+    if (el && url) el.href = url;
   }
+
+  function renderRelease(m) {
+    if (!m) return;
+    var version = m.versionName || FALLBACK_VERSION;
+    var build = m.versionCode || FALLBACK_BUILD;
+    var title = m.title || ('未读 ' + version);
+    var summary = m.summary || '';
+    var line = document.getElementById('version-line');
+    if (line) line.textContent = '最新 ' + version + ' · build ' + build + (m.publishedAt ? ' · 发布于 ' + m.publishedAt : '') + (m.sizeBytes ? ' · 约 ' + Math.max(1, Math.round(m.sizeBytes / 1048576)) + ' MB' : '');
+    var rv = document.getElementById('release-ver');
+    if (rv) rv.textContent = 'v' + version + ' · build ' + build;
+    var rt = document.getElementById('release-title');
+    if (rt) rt.textContent = title;
+    var rs = document.getElementById('release-summary');
+    if (rs) rs.textContent = summary || '新的版本已经准备好。';
+    var notes = document.getElementById('release-notes');
+    if (notes) {
+      notes.innerHTML = '';
+      var count = 0;
+      (m.sections || []).forEach(function(s){
+        (s.items || []).forEach(function(item){
+          if (count >= 5) return;
+          var li = document.createElement('li');
+          li.textContent = item;
+          notes.appendChild(li);
+          count++;
+        });
+      });
+      if (count === 0 && m.notes) {
+        String(m.notes).split('\n').filter(Boolean).slice(0, 5).forEach(function(item){
+          var li = document.createElement('li');
+          li.textContent = item;
+          notes.appendChild(li);
+        });
+      }
+    }
+    var assets = m.assets || {};
+    setAndroidLink('android-arm64', assets['android.arm64-v8a'] || assets.android || assets['android'] || null);
+    setAndroidLink('android-x86_64', assets['android.x86_64'] || null);
+    var meta = document.getElementById('android-meta');
+    if (meta) {
+      var parts = ['v' + version, 'build ' + build];
+      var ah = assets['android.arm64-v8a'];
+      if (ah) {
+        var match = /v(\d+\.\d+\.\d+)/.exec(ah);
+        if (match) parts[0] = 'v' + match[1];
+      }
+      meta.innerHTML = '';
+      parts.forEach(function(t){
+        var span = document.createElement('span');
+        span.textContent = t;
+        meta.appendChild(span);
+      });
+    }
+  }
+
+  fetch('/functions/v1/update', {cache: 'no-store'})
+    .then(function(res){ if (!res.ok) throw new Error('HTTP ' + res.status); return res.json(); })
+    .then(renderRelease)
+    .catch(function(){ /* keep static fallback content */ });
 })();
 </script>
 </body>
